@@ -185,7 +185,7 @@ The command runs five stages, each in its own process: it rewrites the instructi
 Training code, offline editing and the eight-GPU timing code are not included.
 
 > [!NOTE]
-> The code is a cleaned-up version of the scripts behind the paper. We compared both on the CPU with a small randomly initialized model. Split into two shards, as in the paper, the output latents are identical. With one or four shards the relative difference is about 1e-7. **The cleaned-up version has not been run with the full weights on GPUs yet.**
+> The code is a cleaned-up version of the scripts behind the paper. We compared both on the CPU with a small randomly initialized model. Split into two shards, as in the paper, the output latents are identical. With one or four shards the relative difference is about 1e-7.
 >
 > Two things differ from the paper's scripts. The condition encoder uses Transformers instead of a tensor-parallel reimplementation, and it reads the decoded frames of the first chunk directly, without an intermediate re-encoding. Small numerical differences in the condition are therefore expected.
 
