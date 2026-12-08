@@ -18,7 +18,6 @@
   <a href="https://pacer12321.github.io/F2Edit/"><img src="https://img.shields.io/badge/Project_Page-ff9763?style=for-the-badge&logo=googlechrome&logoColor=161a1c" alt="Project page"></a>
   <a href="https://pacer12321.github.io/F2Edit/paper.pdf"><img src="https://img.shields.io/badge/Paper-161a1c?style=for-the-badge&logo=readthedocs&logoColor=ff9763" alt="Paper"></a>
   <a href="https://huggingface.co/pacer12321/F2Edit"><img src="https://img.shields.io/badge/Weights-161a1c?style=for-the-badge&logo=huggingface&logoColor=ffd21e" alt="Weights on Hugging Face"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-Apache_2.0-3b4346?style=for-the-badge&labelColor=161a1c" alt="Code license: Apache 2.0"></a>
   <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/github/stars/pacer12321/F2Edit?style=for-the-badge&logo=github&logoColor=f3f3ec&label=Stars&labelColor=161a1c&color=ff9763" alt="GitHub stars"></a>
 </p>
 
@@ -201,8 +200,8 @@ Training code, offline editing and the eight-GPU timing code are not included.
 }
 ```
 
-## Acknowledgements and license
+## Acknowledgements
 
 Built on [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), [OpenVDN](https://github.com/OpenVDN/vdn-minimax-h3), [RAVEN](https://huggingface.co/mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA) and [Diffusers](https://github.com/huggingface/diffusers). Source clips: [IVE-Bench](https://ryanchenyn.github.io/projects/IVEBench/).
 
-The code is released under the Apache License 2.0. The weights are derived from MiniMax H3 and follow the [MiniMax H3 Community License](https://huggingface.co/pacer12321/F2Edit/blob/main/LICENSE). Edited videos can misrepresent people. Please label them as edited.
+The weights are derived from MiniMax H3 and follow the [MiniMax H3 Community License](https://huggingface.co/pacer12321/F2Edit/blob/main/LICENSE). Edited videos can misrepresent people. Please label them as edited.
