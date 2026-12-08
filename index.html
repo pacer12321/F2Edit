@@ -1052,7 +1052,7 @@ html,body{overflow-x:clip}.top{position:relative;z-index:2;border-bottom-color:#
 .flow:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d1011d9 18%,#0d1011a8 42%,#0d1011b0 100%)}
 .flow-tilt{position:absolute;left:-5%;width:110%;top:50%;transform:translateY(-50%) rotate(-3deg);display:grid;gap:16px}
 .flow-row{display:flex;width:max-content;animation:flow 70s linear infinite}.flow-row.b{animation-duration:86s;animation-direction:reverse}.flow-row.c{animation-duration:78s}
-.flow-row video{display:block;height:clamp(130px,13vw,188px);width:auto;aspect-ratio:2816/188;flex:none}
+.flow-row video{display:block;height:clamp(130px,13vw,300px);width:auto;aspect-ratio:2816/188;flex:none}
 @keyframes flow{to{transform:translateX(-50%)}}
 .hero .mast{padding-block:clamp(38px,4.4vw,72px) clamp(26px,2.8vw,44px)}.hero .paper-heading p,.hero .affil,.hero .metric>span{color:#e0e5e2!important}.hero .byline{border-top-color:#ffffff33;padding-bottom:clamp(24px,2.4vw,36px)}
 .hero h1,.hero h2,.hero p,.hero .metric{text-shadow:0 1px 14px #0d1011cc}.hero .act:not(.main){background:#0d1011b3}.hero .mast .paper-heading,.hero .mast .metric{border-left-color:#ffffff4d}
@@ -1064,7 +1064,7 @@ body{background:none}html{background:var(--bg);scroll-padding-top:78px}
 .flow{translate:0 calc(var(--sy,0)*.38px)}.flow-row.a{translate:calc(var(--sy,0)*-.45px) 0}.flow-row.b{margin-left:-340px;translate:calc(var(--sy,0)*.45px) 0}.flow-row.c{translate:calc(var(--sy,0)*-.7px) 0}
 .progress{position:fixed;z-index:6;left:0;right:0;top:0;height:3px;pointer-events:none;background:linear-gradient(90deg,var(--brand-copper),var(--hot)) 0 0/calc(var(--p,0)*100%) 100% no-repeat;-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(100%/12 - 4px),transparent calc(100%/12 - 4px) calc(100%/12));mask-image:repeating-linear-gradient(90deg,#000 0 calc(100%/12 - 4px),transparent calc(100%/12 - 4px) calc(100%/12))}
 @media(min-width:741px){.top{position:sticky;top:0;z-index:5}.top:before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:#0d1011c4;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff1f;opacity:0;transition:opacity 240ms}.scrolled .top:before{opacity:1}.top nav a{transition:color 160ms}.top nav a.here{color:var(--hot)}}
-.motion .rise{opacity:0;translate:0 44px;transition:opacity 760ms cubic-bezier(.2,.7,.2,1) var(--wait,0ms),translate 760ms cubic-bezier(.2,.7,.2,1) var(--wait,0ms)}.motion .rise.seen{opacity:1;translate:0 0}
+.motion .rise{will-change:opacity,transform}
 .motion .seams i,.motion .perf-track i{transform:scaleX(0);transform-origin:left;transition:transform 1100ms cubic-bezier(.2,.7,.2,1) 260ms}.motion .seen .seams i,.motion .seen.seams i,.motion .seen .perf-track i{transform:none}
 .mast{padding-bottom:clamp(12px,1.2vw,20px)}
 .byline{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:15px 0 clamp(17px,1.7vw,26px);border-top:1px solid var(--line)}
@@ -1093,19 +1093,41 @@ footer{gap:20px}footer span a{border-bottom:1px solid #666c6c}
 </style>
 <script id="project-page-js">(() => {
   const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!calm.matches && 'IntersectionObserver' in window) {
-    const items = document.querySelectorAll('.highlight,#detail,.abstract-grid>*,.section-intro,#gallery>.case-switch,.card,.compare-controls,.compare-prompt,.filmstrip figure,.table-scroll,.table-note,.pipeline,.paper-figure,.seams,.perf-head,.perf-plot,.perf-method,.perf-details,.bib-head,#bib');
-    items.forEach(e => { e.classList.add('rise'); const same = [...e.parentElement.children].filter(x => x.className === e.className && x.tagName === e.tagName); e.style.setProperty('--wait', (same.indexOf(e) % 3) * 110 + 'ms'); });
-    root.classList.add('motion');
-    const io = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
-    items.forEach(e => io.observe(e));
-  }
+  // Every block follows the scroll position: it fades in and rises at the bottom of the window and fades out at the top, in both directions.
+  const LEAVE = '.mast,.byline,.layout';
+  const items = [...document.querySelectorAll(LEAVE + ',.highlight,#detail,.abstract-grid>*,.section-intro,#gallery>.case-switch,.card,.compare-controls,.compare-prompt,.filmstrip figure,.table-scroll,.table-note,.pipeline,.paper-figure,.seams,.perf-head,.perf-plot,.perf-method,.perf-details,.bib-head,#bib')].map(el => {
+    const same = [...el.parentElement.children].filter(x => x.className === el.className && x.tagName === el.tagName);
+    return {el, i: same.indexOf(el), n: same.length, first: el.matches(LEAVE), top: 0, h: 0, a: -1, y: 0, s: 1}; });
+  items.forEach(o => o.el.classList.add('rise'));
+  const clamp = x => Math.max(0, Math.min(1, x)), ease = x => x * x * (3 - 2 * x);
+  const measure = () => { maxY = root.scrollHeight - innerHeight; items.forEach(o => { let y = 0, e = o.el; while (e) { y += e.offsetTop; e = e.offsetParent; } o.top = y; o.h = o.el.offsetHeight; o.col = o.n > 1 ? o.i % Math.max(1, Math.round((o.el.parentElement.clientWidth + 20) / (o.el.offsetWidth + 20))) : 0; }); };   // layout position, not affected by the effect itself
+  let running = false, last = 0, maxY = 0;
+  const draw = now => {
+    const vh = innerHeight, y = scrollY, end = maxY - y < 4, k = 1 - Math.exp(-Math.min(250, now - last || 16) / 95); last = now;
+    let moving = false;
+    for (const o of items) {
+      const top = o.top - y, wait = o.col * .07 * vh;
+      if (o.a === 0 && (top > vh * 1.1 || top + o.h < -vh * .1)) continue;                  // far outside the window, already hidden
+      const enter = o.first || end ? 1 : ease(clamp((vh * .97 - top - wait) / (vh * .3))), leave = ease(clamp((top + o.h - 64) / (vh * .24)));
+      const a = enter * leave, dy = calm.matches ? 0 : (1 - enter) * 90 - (1 - leave) * 46, s = calm.matches ? 1 : 1 - (1 - enter) * .05 - (1 - leave) * .03;
+      if (o.a < 0) { o.a = a; o.y = dy; o.s = s; } else { o.a += (a - o.a) * k; o.y += (dy - o.y) * k; o.s += (s - o.s) * k; }
+      if (Math.abs(a - o.a) > .002 || Math.abs(dy - o.y) > .1) moving = true; else { o.a = a; o.y = dy; o.s = s; }
+      const full = o.a > .998;
+      o.el.style.opacity = full ? '' : o.a.toFixed(3); o.el.style.transform = full ? '' : `translate3d(0,${o.y.toFixed(1)}px,0) scale(${o.s.toFixed(4)})`;
+      if (o.a > .6) o.el.classList.add('seen'); else if (o.a < .08) o.el.classList.remove('seen');
+    }
+    running = moving; if (moving) requestAnimationFrame(draw); };
+  const wake = () => { if (!running) { running = true; last = 0; requestAnimationFrame(draw); } };
+  root.classList.add('motion'); measure(); wake();
+  addEventListener('scroll', wake, {passive: true}); addEventListener('load', () => { measure(); wake(); });
+  new ResizeObserver(() => { measure(); wake(); }).observe(document.querySelector('main')); document.addEventListener('focusin', wake);
   const links = [...document.querySelectorAll('.top nav a')], parts = links.map(a => document.querySelector(a.hash));
-  let queued = false;
-  const onScroll = () => { queued = false; const y = scrollY, max = root.scrollHeight - innerHeight;
+  let queued = false, partTop = [];
+  const place = () => { partTop = parts.map(s => s.getBoundingClientRect().top + scrollY); }; place(); addEventListener('load', place); new ResizeObserver(place).observe(document.querySelector('main'));
+  const onScroll = () => { queued = false; const y = scrollY, max = maxY;
     root.style.setProperty('--p', max > 0 ? Math.min(1, y / max) : 0); root.classList.toggle('scrolled', y > 24);
     if (!calm.matches && y < 900) root.style.setProperty('--sy', y);
-    const order = parts.map((s, i) => [s.getBoundingClientRect().top, i]).filter(x => x[0] < innerHeight * .4).sort((a, b) => b[0] - a[0]);
+    const order = parts.map((s, i) => [partTop[i] - y, i]).filter(x => x[0] < innerHeight * .4).sort((a, b) => b[0] - a[0]);
     links.forEach((a, i) => a.classList.toggle('here', y > 24 && order.length > 0 && order[0][1] === i)); };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, {passive: true}); addEventListener('resize', onScroll); onScroll();
 })();
