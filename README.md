@@ -4,7 +4,7 @@
 
 Zhonghao Dai, Yunfeng Wu, Songhua Liu
 
-[Project page](https://pacer12321.github.io/F2Edit/)
+[Project page](https://pacer12321.github.io/F2Edit/) · [Weights](https://huggingface.co/pacer12321/F2Edit)
 
 F²Edit edits a video while it arrives. Each target frame reads the instruction, its own source frame, the previous and current chunk, and the first frame. Nothing reads the future, so an editor trained offline runs on a stream without causal training, at a constant cost per chunk of 17 frames. An edit-region head then limits the later denoising steps to the rows that change.
 
@@ -15,7 +15,7 @@ This repository contains the streaming inference code.
 | Part | State |
 |---|---|
 | Streaming editor, compositing, prompt writer | included |
-| F²Edit weights (LoRA and edit-region head) | not public yet, so `edit.py` cannot run end to end without them |
+| F²Edit weights | on [Hugging Face](https://huggingface.co/pacer12321/F2Edit) |
 | Training code | not included |
 | Offline editing and the eight-GPU timing code | not included |
 
@@ -51,13 +51,14 @@ Read the [MiniMax H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3) first
 hf download MiniMaxAI/MiniMax-H3 --include "Ref2VA/*" --local-dir ckpts/MiniMax-H3
 hf download OpenVDN/vdn-minimax-h3 --include "stage-dmd-step-250/*" --local-dir ckpts/vdn
 hf download mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA --local-dir ckpts/raven
+hf download pacer12321/F2Edit f2edit.pt --local-dir ckpts
 
 # the Ref2VA transformer in Diffusers layout
 python vdn-minimax-h3/diffusers/scripts/convert_minimax_h3_to_diffusers.py \
     --checkpoint_path ckpts/MiniMax-H3/Ref2VA --output_path ckpts/h3-ref2va-diffusers
 ```
 
-`edit.py` expects the F²Edit weights at `ckpts/f2edit.pt`.
+`edit.py` reads the F²Edit weights from `ckpts/f2edit.pt`. They are derived from MiniMax H3 and released under its license.
 
 ## Edit a video
 
