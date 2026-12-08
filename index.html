@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F²Edit: Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3</title>
+<meta name="description" content="F²Edit edits video as a stream with sparse attention on the 33B H3 model, including edits that change pose, shape and layout.">
+<meta property="og:title" content="F²Edit: Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766c'/%3E%3Cpath d='M9 8h14v4H13v3h8v4h-8v6H9z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0d1015;--panel:#171b22;--line:#2a303a;--ink:#eef1f4;--dim:#a3adb9;--acc:#7fd1c7;--btn:#eef1f4;--btnink:#12161c;color-scheme:dark}
+:root[data-theme=light]{--bg:#fbfcfc;--panel:#f0f3f4;--line:#d9dfe2;--ink:#161b20;--dim:#56616c;--acc:#0f766c;--btn:#161b20;--btnink:#fff;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--acc)}.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:60px}nav b{font-size:20px;margin-right:auto}
+nav a{color:var(--dim);text-decoration:none;font-size:15px}nav a:hover{color:var(--ink)}
+button{font:inherit;cursor:pointer;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:5px 13px;font-size:14px}button:hover{border-color:var(--dim)}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;background:#0d1015;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:min(780px,calc(100vh - 60px));padding:60px 0}
+.wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.wall video{width:100%;height:100%;object-fit:cover;min-height:0}.hero:after{content:"";position:absolute;inset:0;background:rgba(8,11,15,.76)}
+.hero .wrap{position:relative;z-index:1}
+h1{margin:0 0 26px;line-height:1.15;text-wrap:balance}h1 span{display:block;font-size:clamp(52px,8vw,88px);letter-spacing:-.02em}h1 small{display:block;font-size:clamp(23px,3.2vw,38px);font-weight:600;margin-top:10px}
+sup{font-size:.65em;line-height:0}.authors{font-size:21px;margin:0 0 8px}.authors span{margin:0 10px;white-space:nowrap;display:inline-block}.aff{color:#c9d0d8;margin:0;font-size:16px;line-height:1.6}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}.btn{padding:11px 26px;border-radius:10px;border:1px solid #77808b;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.btn.primary{background:#fff;color:#12161c;border-color:#fff}.btn:not(.off):hover{border-color:#7fd1c7}.btn.off{color:#b4bcc6;border-style:dashed;font-weight:400}
+section{padding:72px 0;border-bottom:1px solid var(--line)}h2{font-size:38px;line-height:1.2;margin:0 0 24px;letter-spacing:-.01em}h3{margin:0;font-size:20px;line-height:1.35}
+.lead{color:var(--dim);margin:-10px 0 28px;max-width:75ch}.abstract{max-width:78ch}
+video,img{display:block;width:100%;height:auto}.teaser video{border-radius:12px;background:#000;aspect-ratio:1920/700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.stats div{background:var(--panel);border-radius:12px;padding:18px 20px}.stats b{display:block;font-size:25px;line-height:1.3}.stats span{color:var(--dim);font-size:15px;line-height:1.5;display:block;margin-top:4px}
+.fig{background:#fff;border-radius:12px;padding:18px;margin:0}.cap{color:var(--dim);font-size:15px;margin:12px 0 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:34px}.three p{margin:8px 0 0;color:var(--dim);font-size:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filters [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.case{background:var(--panel);border-radius:14px;padding:20px;margin-bottom:18px}.case[hidden]{display:none}.case header{display:flex;align-items:center;gap:12px;margin-bottom:14px}.tag{color:var(--acc);font-size:14px;margin-right:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr 230px;gap:14px}.pair figure{margin:0}.pair video{border-radius:9px;background:#000;aspect-ratio:16/9}figcaption{font-size:14px;color:var(--dim);margin-top:6px}
+.instr span{color:var(--acc);font-size:14px}.instr p{margin:4px 0 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}th,td{padding:10px 14px;text-align:center;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;white-space:nowrap}th{color:var(--dim);font-weight:600;font-size:15px}.ours td{font-weight:700;background:var(--panel)}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center;margin-top:36px}
+pre{background:var(--panel);border-radius:12px;padding:22px;overflow-x:auto;font:15px/1.6 Consolas,Menlo,monospace;margin:0}.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.row h2{margin:0}
+footer{padding:34px 0;color:var(--dim);font-size:14px}footer p{margin:0 0 6px}
+@media(max-width:860px){nav a{display:none}.stats{grid-template-columns:1fr 1fr}.three,.two{grid-template-columns:1fr}.pair{grid-template-columns:1fr 1fr}.instr{grid-column:1/-1}section{padding:52px 0}h2{font-size:31px}}
+@media(max-width:520px){.stats,.pair{grid-template-columns:1fr}.case header{flex-wrap:wrap}.wall{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}.wall video:last-child{display:none}.authors span{margin:0 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="Main"><div class="wrap"><b>F²Edit</b><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#comparison">Comparison</a><a href="#ablation">Ablation</a><a href="#bibtex">BibTeX</a><button id="theme" type="button">Light</button></div></nav>
+<header class="hero"><div class="wall" aria-hidden="true"><video src="wall/0105.mp4" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="wall/0013.mp4" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="wall/0072.mp4" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="wall/0116.mp4" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="wall/0139.mp4" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="wall/0007.mp4" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="wall/0096.mp4" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="wall/0004.mp4" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="wall/0273.mp4" muted loop playsinline autoplay preload="auto" tabindex="-1"></video></div><div class="wrap">
+<h1><span>F²Edit</span><small>Sparsity for Streaming: Towards Real&#8209;Time Video Editing on Minimax&#8209;H3</small></h1>
+<p class="authors"><span>Zhonghao Dai<sup>1,3</sup></span> <span>Yunfeng Wu<sup>1,2</sup></span> <span>Songhua Liu<sup>1,*</sup></span></p>
+<p class="aff"><sup>1</sup> School of Artificial Intelligence, Shanghai Jiao Tong University<br><sup>2</sup> The University of Hong Kong &emsp; <sup>3</sup> Soochow University<br><sup>*</sup> Corresponding author</p>
+<div class="btns"><a class="btn primary" href="paper.pdf">Paper (PDF)</a><span class="btn off" aria-disabled="true">Code (coming soon)</span><a class="btn" href="#bibtex">BibTeX</a></div>
+</div></header>
+<main>
+<section class="teaser" aria-label="Teaser"><div class="wrap">
+<video src="videos/teaser.mp4" poster="videos/teaser.jpg" muted loop playsinline controls autoplay preload="metadata" aria-label="Source streams next to their streamed edits"></video>
+<div class="stats"><div><b>24 FPS</b><span>end to end on eight B200 GPUs, 2.4 FPS on two A100 GPUs</span></div>
+<div><b>87 of 204 edits</b><span>completed on STI-204; the strongest of five streaming editors completes 67</span></div>
+<div><b>No causal training</b><span>trained offline, streams without a teacher-forcing or self-forcing stage</span></div>
+<div><b>Constant cost</b><span>each 17-frame chunk reads the first frame and the previous chunk only</span></div></div>
+</div></section>
+<section id="abstract"><div class="wrap"><h2>Abstract</h2><p class="abstract">Modern video generators built on multimodal diffusion transformers (MMDiTs), such as H3, rely on multimodal attention to flexibly handle text-to-video, image-to-video, and video-to-video generation within a single model. In video editing, however, such full bidirectional attention poses two challenges: target video frames depend on future video frames, preventing streaming, and attention cost grows quadratically with video length, slowing down editing. To address these challenges, we propose F²Edit, a framework toward real-time streaming video editing. Unlike prior methods that typically add source features to target features at corresponding spatial positions, F²Edit at its core leverages a sparse attention mechanism, where each target frame attends only to its corresponding source frame and a bounded window of target key–value tokens. This design achieves the best of three worlds: (1) it removes dependencies on future tokens, enabling streaming without a separate teacher-forcing or self-forcing stage; (2) it makes attention complexity linear in video length, bringing editing toward real time; and (3) attending to the entire corresponding source frame supports a wider range of edits, including changes to spatial layout. Moreover, to further speed up editing, we introduce an edit-region head that identifies the regions to edit after the first denoising step, so that subsequent steps process only the tokens in those regions, and refine the editor by preference optimization on its own samples. Experiments demonstrate that F²Edit achieves editing quality comparable to that of offline editing and, in streaming mode, runs end to end at 2.4 FPS on two A100 GPUs and 24 FPS on eight B200 GPUs.</p></div></section>
+<section id="method"><div class="wrap"><h2>Method</h2>
+<figure class="fig"><img src="images/pipeline_stream.webp" width="2600" height="931" alt="Overview of F²Edit in streaming: sparse attention, edit-region selection and the memory of past chunks" loading="lazy"></figure>
+<p class="cap">The source arrives in chunks of 17 frames. Source and instruction never read the target, so their keys and values are computed once. The first denoising step selects the edit region, the last two steps compute only that region, and the finished chunk is written to the memory once.</p>
+<div class="three"><div><h3>Sparse attention</h3><p>Each target frame reads the instruction, its own source frame and a bounded window of past target frames. No frame reads the future, and the attention cost is linear in video length.</p></div>
+<div><h3>Structural edits</h3><p>A target token can take content from anywhere in its source frame. This lets an edit change pose, shape and layout, which position-wise source addition makes hard.</p></div>
+<div><h3>Edit-region computation</h3><p>An edit-region head finds the area to edit after the first step. In sparse chunks, the last two of four steps compute a median of 33% of the target tokens.</p></div></div>
+</div></section>
+<section id="results"><div class="wrap"><h2>Results</h2><p class="lead">Streaming edits on STI-204 at 1280×720 with the final model and one seed. Selected examples.</p>
+<div class="filters" role="group" aria-label="Filter by edit type"><button type="button" data-f="all" aria-pressed="true">All (9)</button><button type="button" data-f="pose" aria-pressed="false">Pose (6)</button><button type="button" data-f="shape" aria-pressed="false">Shape (2)</button><button type="button" data-f="expression" aria-pressed="false">Expression (1)</button></div>
+<article class="case" data-type="pose"><header><h3>Stand up on the skateboard</h3><span class="tag">pose</span><button class="play" type="button">Play together</button></header><div class="pair"><figure><video src="videos/0105_source.mp4" poster="videos/0105_source.jpg" muted loop playsinline controls preload="none" aria-label="Source: Stand up on the skateboard"></video><figcaption>Source</figcaption></figure><figure><video src="videos/0105_streaming.mp4" poster="videos/0105_streaming.jpg" muted loop playsinline controls preload="none" aria-label="F²Edit, streaming: Stand up on the skateboard"></video><figcaption>F²Edit, streaming</figcaption></figure><div class="instr"><span>Instruction</span><p>“Change their posture from a low crouch to standing fully upright on the skateboard.”</p></div></div></article>
+<article class="case" data-type="pose"><header><h3>Look at the camera</h3><span class="tag">pose</span><button class="play" type="button">Play together</button></header><div class="pair"><figure><video src="videos/0013_source.mp4" poster="videos/0013_source.jpg" muted loop playsinline controls preload="none" aria-label="Source: Look at the camera"></video><figcaption>Source</figcaption></figure><figure><video src="videos/0013_streaming.mp4" poster="videos/0013_streaming.jpg" muted loop playsinline controls preload="none" aria-label="F²Edit, streaming: Look at the camera"></video><figcaption>F²Edit, streaming</figcaption></figure><div class="instr"><span>Instruction</span><p>“Turn his head to look directly at the camera instead of the monitor.”</p></div></div></article>
+<article class="case" data-type="pose"><header><h3>Turn the gorilla&#x27;s head</h3><span class="tag">pose</span><button class="play" type="button">Play together</button></header><div class="pair"><figure><video src="videos/0072_source.mp4" poster="videos/0072_source.jpg" muted loop playsinline controls preload="none" aria-label="Source: Turn the gorilla&#x27;s head"></video><figcaption>Source</figcaption></figure><figure><video src="videos/0072_streaming.mp4" poster="videos/0072_streaming.jpg" muted loop playsinline controls preload="none" aria-label="F²Edit, streaming: Turn the gorilla&#x27;s head"></video><figcaption>F²Edit, streaming</figcaption></figure><div class="instr"><span>Instruction</span><p>“Turn the gorilla&#x27;s head to face directly forward toward the viewer.”</p></div></div></article>
+<article class="case" data-type="shape"><header><h3>Reshape the mug</h3><span class="tag">shape</span><button class="play" type="button">Play together</button></header><div class="pair"><figure><video src="videos/0116_source.mp4" poster="videos/0116_source.jpg" muted loop playsinline controls preload="none" aria-label="Source: Reshape the mug"></video><figcaption>Source</figcaption></figure><figure><video src="videos/0116_streaming.mp4" poster="videos/0116_streaming.jpg" muted loop playsinline controls preload="none" aria-label="F²Edit, streaming: Reshape the mug"></video><figcaption>F²Edit, streaming</figcaption></figure><div class="instr"><span>Instruction</span><p>“Change the mug&#x27;s shape to be significantly wider and flatter, like a shallow bowl.”</p></div></div></article>
+<article class="case" data-type="pose"><header><h3>Sit up straight</h3><span class="tag">pose</span><button class="play" type="button">Play together</button></header><div class="pair"><figure><video src="videos/0139_source.mp4" poster="videos/0139_source.jpg" muted loop playsinline controls preload="none" aria-label="Source: Sit up straight"></video><figcaption>Source</figcaption></figure><figure><video src="videos/0139_streaming.mp4" poster="videos/0139_streaming.jpg" muted loop playsinline controls preload="none" aria-label="F²Edit, streaming: Sit up straight"></video><figcaption>F²Edit, streaming</figcaption></figure><div class="instr"><span>Instruction</span><p>“Sit them up straight in the chair instead of reclining.”</p></div></div></article>
+<article class="case" data-type="shape"><header><h3>Close the laptop</h3><span class="tag">shape</span><button class="play" type="button">Play together</button></header><div class="pair"><figure><video src="videos/0007_source.mp4" poster="videos/0007_source.jpg" muted loop playsinline controls preload="none" aria-label="Source: Close the laptop"></video><figcaption>Source</figcaption></figure><figure><video src="videos/0007_streaming.mp4" poster="videos/0007_streaming.jpg" muted loop playsinline controls preload="none" aria-label="F²Edit, streaming: Close the laptop"></video><figcaption>F²Edit, streaming</figcaption></figure><div class="instr"><span>Instruction</span><p>“Close the laptop lid so the screen is no longer visible.”</p></div></div></article>
+<article class="case" data-type="pose"><header><h3>Cross his arms</h3><span class="tag">pose</span><button class="play" type="button">Play together</button></header><div class="pair"><figure><video src="videos/0096_source.mp4" poster="videos/0096_source.jpg" muted loop playsinline controls preload="none" aria-label="Source: Cross his arms"></video><figcaption>Source</figcaption></figure><figure><video src="videos/0096_streaming.mp4" poster="videos/0096_streaming.jpg" muted loop playsinline controls preload="none" aria-label="F²Edit, streaming: Cross his arms"></video><figcaption>F²Edit, streaming</figcaption></figure><div class="instr"><span>Instruction</span><p>“Cross his arms in front of his chest.”</p></div></div></article>
+<article class="case" data-type="expression"><header><h3>A wide smile</h3><span class="tag">expression</span><button class="play" type="button">Play together</button></header><div class="pair"><figure><video src="videos/0004_source.mp4" poster="videos/0004_source.jpg" muted loop playsinline controls preload="none" aria-label="Source: A wide smile"></video><figcaption>Source</figcaption></figure><figure><video src="videos/0004_streaming.mp4" poster="videos/0004_streaming.jpg" muted loop playsinline controls preload="none" aria-label="F²Edit, streaming: A wide smile"></video><figcaption>F²Edit, streaming</figcaption></figure><div class="instr"><span>Instruction</span><p>“Change his facial expression to a wide, toothy smile.”</p></div></div></article>
+<article class="case" data-type="pose"><header><h3>Look straight ahead</h3><span class="tag">pose</span><button class="play" type="button">Play together</button></header><div class="pair"><figure><video src="videos/0273_source.mp4" poster="videos/0273_source.jpg" muted loop playsinline controls preload="none" aria-label="Source: Look straight ahead"></video><figcaption>Source</figcaption></figure><figure><video src="videos/0273_streaming.mp4" poster="videos/0273_streaming.jpg" muted loop playsinline controls preload="none" aria-label="F²Edit, streaming: Look straight ahead"></video><figcaption>F²Edit, streaming</figcaption></figure><div class="instr"><span>Instruction</span><p>“Change his pose so that he is looking straight ahead with a neutral expression instead of smiling.”</p></div></div></article>
+</div></section>
+<section id="comparison"><div class="wrap"><h2>Comparison</h2>
+<figure class="fig"><img src="images/qual_stream.webp" width="2800" height="1223" alt="Three structural edits by F²Edit and five streaming editors" loading="lazy"></figure>
+<p class="cap">Streaming editors on structural edits (selected examples, the same crop for every method in a row).</p>
+<div class="scroll" style="margin-top:34px"><table><thead><tr><th>Method</th><th>Streaming training</th><th>Judge score (1 to 5)</th><th>Completed edits (of 204)</th><th>DiT frames per second</th></tr></thead><tbody><tr><td>JoyAI-Video-Edit</td><td>yes</td><td>2.29</td><td>67</td><td>6.2</td></tr><tr><td>SANA-Streaming</td><td>yes</td><td>1.21</td><td>3</td><td>38.0</td></tr><tr><td>LiveEdit</td><td>yes</td><td>1.42</td><td>13</td><td>11.4</td></tr><tr><td>StreamDiffusionV2</td><td>yes</td><td>1.24</td><td>2</td><td>31.2</td></tr><tr><td>StreamV2V</td><td>none</td><td>1.26</td><td>4</td><td>7.4</td></tr><tr class="ours"><td>F²Edit (ours)</td><td>none</td><td>2.47</td><td>87</td><td>3.9 on two A100<br>30.6 on eight B200</td></tr></tbody></table></div>
+<p class="cap">STI-204, scored by Qwen3.8-27B. An edit counts as completed at a score of 3 or more. Speed counts the denoising network only: the baselines run on one A100 GPU, each at its own resolution, and F²Edit runs on the GPUs named in the table. The 24 FPS end to end on eight B200 GPUs is the pipelined system, without the hand-off between GPUs.</p>
+</div></section>
+<section id="ablation"><div class="wrap"><h2>Ablation</h2><div class="two" style="margin-top:0"><figure class="fig"><img src="images/abl_memory.webp" width="1800" height="1050" alt="Frames around a chunk boundary with and without memory" loading="lazy"></figure>
+<div><h3>Memory keeps chunks continuous</h3><p>“Close the open wooden door on the left side of the hallway.” Without memory, the door is still half open in the first chunk and closes abruptly in the second. With memory it stays closed across the boundary.</p><p>Over 68 clips, editing each chunk on its own leaves visible seams in 88% of the clips, against 34% with memory.</p></div></div></div></section>
+<section id="bibtex"><div class="wrap"><div class="row"><h2>BibTeX</h2><button id="copy" type="button">Copy</button></div><pre id="bib">@article{dai2026sparsity,
+  title={Sparsity for Streaming: Towards Real-Time Video Editing on {Minimax-H3}},
+  author={Dai, Zhonghao and Wu, Yunfeng and Liu, Songhua},
+  journal={arXiv preprint},
+  year={2026}
+}</pre></div></section>
+</main>
+<footer><div class="wrap"><p>All edited videos on this page are generated by a model and do not show real events. Source clips come from <a href="https://ryanchenyn.github.io/projects/IVEBench/">IVE-Bench</a>.</p><p>Page layout inspired by <a href="https://live-edit.github.io/">LiveEdit</a>.</p></div></footer>
+<script>
+const root=document.documentElement,tb=document.getElementById('theme');
+const setT=t=>{root.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';};
+let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+setT(saved||'dark');
+tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';setT(t);try{localStorage.setItem('theme',t)}catch(e){}};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.wall video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+document.querySelectorAll('.case').forEach(c=>{
+  const v=[...c.querySelectorAll('video')],b=c.querySelector('.play');
+  const label=()=>{b.textContent=v.some(x=>!x.paused)?'Pause':'Play together'};
+  v.forEach(x=>{x.addEventListener('play',label);x.addEventListener('pause',label)});
+  const ready=x=>x.readyState>=3?Promise.resolve():new Promise(r=>{x.addEventListener('canplay',r,{once:true});x.addEventListener('error',r,{once:true});x.preload='auto';x.load()});
+  b.onclick=async()=>{
+    if(v.some(x=>!x.paused)){v.forEach(x=>x.pause());return}
+    b.textContent='Loading';await Promise.all(v.map(ready));v.forEach(x=>{x.currentTime=0});
+    await Promise.all(v.map(x=>x.play().catch(()=>{})));label();
+  };
+});
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.case').forEach(c=>{c.hidden=b.dataset.f!=='all'&&c.dataset.type!==b.dataset.f;if(c.hidden)c.querySelectorAll('video').forEach(v=>v.pause())});
+});
+document.getElementById('copy').onclick=async e=>{
+  const p=document.getElementById('bib');
+  try{await navigator.clipboard.writeText(p.textContent);e.target.textContent='Copied'}
+  catch(_){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='Selected'}
+  setTimeout(()=>{e.target.textContent='Copy'},1600);
+};
+</script></body></html>
