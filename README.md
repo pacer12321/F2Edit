@@ -1,8 +1,17 @@
 <p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/banner.webp" width="100%" alt="F²Edit. Sparsity for Streaming: Towards Real-Time Video Editing on MiniMax-H3"></a></p>
 
+<h1 align="center">Sparsity for Streaming<br>Towards Real-Time Video Editing on MiniMax-H3</h1>
+
 <p align="center">
-  <b>Zhonghao Dai</b><sup>1,2</sup> &nbsp;&nbsp; <b>Yunfeng Wu</b><sup>1,3</sup> &nbsp;&nbsp; <b>Songhua Liu</b><sup>1,†</sup><br>
-  <sub><sup>1</sup> School of Artificial Intelligence, Shanghai Jiao Tong University &nbsp; <sup>2</sup> Soochow University &nbsp; <sup>3</sup> The University of Hong Kong &nbsp; <sup>†</sup> Corresponding author</sub>
+  <b>Zhonghao Dai</b><sup>1,2</sup> &nbsp;&nbsp;&nbsp; <b>Yunfeng Wu</b><sup>1,3</sup> &nbsp;&nbsp;&nbsp; <b>Songhua Liu</b><sup>1,†</sup>
+</p>
+
+<p align="center"><img src="assets/affiliations.png" width="88%" alt="Shanghai Jiao Tong University, Soochow University, The University of Hong Kong"></p>
+
+<p align="center">
+  <sup>1</sup> School of Artificial Intelligence, Shanghai Jiao Tong University<br>
+  <sup>2</sup> Soochow University &nbsp;·&nbsp; <sup>3</sup> The University of Hong Kong<br>
+  <sub><sup>†</sup> Corresponding author (<a href="mailto:liusonghua@sjtu.edu.cn">liusonghua@sjtu.edu.cn</a>)</sub>
 </p>
 
 <p align="center">
@@ -10,13 +19,16 @@
   <a href="https://pacer12321.github.io/F2Edit/paper.pdf"><img src="https://img.shields.io/badge/Paper-161a1c?style=for-the-badge&logo=readthedocs&logoColor=ff9763" alt="Paper"></a>
   <a href="https://huggingface.co/pacer12321/F2Edit"><img src="https://img.shields.io/badge/Weights-161a1c?style=for-the-badge&logo=huggingface&logoColor=ffd21e" alt="Weights on Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-Apache_2.0-3b4346?style=for-the-badge&labelColor=161a1c" alt="Code license: Apache 2.0"></a>
+  <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/github/stars/pacer12321/F2Edit?style=for-the-badge&logo=github&logoColor=f3f3ec&label=Stars&labelColor=161a1c&color=ff9763" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
-  <a href="#edits">Edits</a> &nbsp;·&nbsp; <a href="#how-it-works">How it works</a> &nbsp;·&nbsp; <a href="#results">Results</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#citation">Citation</a>
+  <a href="#introduction">Introduction</a> &nbsp;·&nbsp; <a href="#edits">Edits</a> &nbsp;·&nbsp; <a href="#how-it-works">How it works</a> &nbsp;·&nbsp; <a href="#results">Results</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#citation">Citation</a>
 </p>
 
-**F²Edit edits a video while it arrives.** Give it a clip and one sentence, and it changes pose, shape or expression chunk by chunk, without reading future chunks and without causal training.
+## Introduction
+
+**F²Edit edits a video while it arrives.** Give it a clip and one sentence, and it changes pose, shape or expression chunk by chunk, without reading future chunks and without causal training. The editor is a LoRA and a small edit-region head on MiniMax-H3. It is trained offline on whole clips and refined with preference optimization on its own samples. For streaming it only changes which tokens attend to each other, and a public four-step adapter is stacked on top.
 
 <table>
 <tr>
