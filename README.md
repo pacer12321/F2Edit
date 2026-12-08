@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="#introduction">Introduction</a> &nbsp;·&nbsp; <a href="#edits">Edits</a> &nbsp;·&nbsp; <a href="#how-it-works">How it works</a> &nbsp;·&nbsp; <a href="#results">Results</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#citation">Citation</a>
+  <a href="#introduction">Introduction</a> &nbsp;·&nbsp; <a href="#edits">Edits</a> &nbsp;·&nbsp; <a href="#method">Method</a> &nbsp;·&nbsp; <a href="#comparison">Comparison</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#citation">Citation</a>
 </p>
 
 ## Introduction
@@ -40,34 +40,59 @@
 
 ## Edits
 
+Source on the left, F²Edit on the right. Every clip is edited as a stream, in chunks of 17 frames.
+
+<p align="center"><b>“Change their posture from a low crouch to standing fully upright on the skateboard.”</b><br><img src="assets/0105.webp" width="100%" alt="Skateboarder, source and edit"></p>
+
+<p align="center"><b>“Close the laptop lid so the screen is no longer visible.”</b><br><img src="assets/0007.webp" width="100%" alt="Laptop, source and edit"></p>
+
+<p align="center"><b>“Turn his head to look directly at the camera instead of the monitor.”</b><br><img src="assets/0013.webp" width="100%" alt="Man at a desk, source and edit"></p>
+
+<p align="center"><b>“Turn the gorilla’s head to face directly forward toward the viewer.”</b><br><img src="assets/0072.webp" width="100%" alt="Gorilla, source and edit"></p>
+
+<p align="center"><b>“Change the mug’s shape to be significantly wider and flatter, like a shallow bowl.”</b><br><img src="assets/0116.webp" width="100%" alt="Mug, source and edit"></p>
+
+<p align="center"><b>“Sit them up straight in the chair instead of reclining.”</b><br><img src="assets/0139.webp" width="100%" alt="Person in a chair, source and edit"></p>
+
+<p align="center"><b>“Change his facial expression to a wide, toothy smile.”</b><br><img src="assets/0004.webp" width="100%" alt="Smiling man, source and edit"></p>
+
+<p align="center"><b>“Change his pose so that he is looking straight ahead with a neutral expression instead of smiling.”</b><br><img src="assets/0273.webp" width="100%" alt="Man in a theater, source and edit"></p>
+
+<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><b>Step through the frames in the player on the project page →</b></a></p>
+
+## Method
+
+<p align="center"><a href="assets/method.webp"><img src="assets/method.webp" width="100%" alt="Streaming pipeline of F²Edit: source chunk and instruction enter a four-step denoiser with sparse attention, a memory of earlier chunks and an edit-region head"></a></p>
+
+**Sparse attention with a memory.** A target frame attends to the instruction, its own source frame, the previous and current chunk, and the first frame. The window never grows, so the cost per chunk stays bounded however long the stream runs.
+
+**Exact reuse.** Source and instruction features do not depend on the target. Their keys and values are computed once per chunk and reused in every denoising step.
+
+**Edit-focused steps.** After the first step, an edit-region head and the predicted change select the rows to edit. On sparse chunks, steps 1 and 2 process every target row, and steps 3 and 4 update only the active ones. The first chunk always uses all rows.
+
 <table>
+<tr><th width="50%">From offline to streaming</th><th width="50%">Memory keeps chunks continuous</th></tr>
 <tr>
-<td width="50%"><img src="assets/0105.webp" width="100%" alt="Skateboarder, source and edit"><br><sub>“Change their posture from a low crouch to standing fully upright on the skateboard.”</sub></td>
-<td width="50%"><img src="assets/0007.webp" width="100%" alt="Laptop, source and edit"><br><sub>“Close the laptop lid so the screen is no longer visible.”</sub></td>
+<td><a href="assets/attention.webp"><img src="assets/attention.webp" width="100%" alt="Attention between target frames, offline and streaming"></a></td>
+<td><a href="assets/memory.webp"><img src="assets/memory.webp" width="100%" alt="Frames on both sides of a chunk boundary with and without memory"></a></td>
 </tr>
 <tr>
-<td><img src="assets/0013.webp" width="100%" alt="Man at a desk, source and edit"><br><sub>“Turn his head to look directly at the camera instead of the monitor.”</sub></td>
-<td><img src="assets/0072.webp" width="100%" alt="Gorilla, source and edit"><br><sub>“Turn the gorilla’s head to face directly forward toward the viewer.”</sub></td>
-</tr>
-<tr>
-<td><img src="assets/0116.webp" width="100%" alt="Mug, source and edit"><br><sub>“Change the mug’s shape to be significantly wider and flatter, like a shallow bowl.”</sub></td>
-<td><img src="assets/0139.webp" width="100%" alt="Person in a chair, source and edit"><br><sub>“Sit them up straight in the chair instead of reclining.”</sub></td>
+<td valign="top">Streaming drops the next chunk and the last frame, so nothing reads the future. The editor is not retrained for it.</td>
+<td valign="top">“Close the open wooden door on the left side of the hallway.” Without memory, the door starts to close again in the next chunk.</td>
 </tr>
 </table>
 
-<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><b>More edits and a frame-by-frame player on the project page →</b></a></p>
+**Why whole source frames?** Many editors add source features to the target position by position, which ties the result to the layout of the source. F²Edit reads the whole source frame through attention, so things can move and change shape.
 
-## How it works
+<p align="center"><a href="assets/structure.webp"><img src="assets/structure.webp" width="80%" alt="Tying the strings into a bow: source, Kiwi-Edit and F²Edit"></a></p>
 
-<p align="center"><img src="assets/pipeline.webp" width="100%" alt="Streaming pipeline of F²Edit"></p>
+## Comparison
 
-- **Sparse attention with a memory.** A target frame attends to the instruction, its own source frame, the previous and current chunk, and the first frame. The window never grows.
-- **Reuse.** Source and instruction features do not depend on the target, so their keys and values are computed once per chunk and reused in every step.
-- **Edit-focused steps.** On sparse chunks, steps 1 and 2 process every target row, and steps 3 and 4 update only the active ones. The first chunk always uses all rows.
+The same frame from F²Edit and five streaming editors:
 
-## Results
+<p align="center"><a href="assets/comparison.webp"><img src="assets/comparison.webp" width="100%" alt="Street lamp, skateboarder and laptop edited by F²Edit and five streaming editors"></a></p>
 
-Streaming editors on the 204 structural edits of STI-204. A judge model (Qwen3.8-27B) scores every output from 1 to 5, and an edit counts as completed at 3 or more. Every method runs at its own resolution.
+Results on the 204 structural edits of STI-204. A judge model (Qwen3.8-27B) scores every output from 1 to 5, and an edit counts as completed at 3 or more. Every method runs at its own resolution.
 
 | Method | Streaming training | Judge score | Completed edits |
 |:--|:-:|:-:|:-:|
@@ -168,11 +193,11 @@ Training code, offline editing and the eight-GPU timing code are not included.
 ## Citation
 
 ```bibtex
-@article{dai2026sparsity,
-  title={Sparsity for Streaming: Towards Real-Time Video Editing on {Minimax-H3}},
-  author={Dai, Zhonghao and Wu, Yunfeng and Liu, Songhua},
-  journal={arXiv preprint},
-  year={2026}
+@misc{dai2026sparsity,
+  title         = {{Sparsity for Streaming: Towards Real-Time Video Editing on MiniMax-H3}},
+  author        = {Zhonghao Dai and Yunfeng Wu and Songhua Liu},
+  year          = {2026},
+  url           = {https://pacer12321.github.io/F2Edit/}
 }
 ```
 
