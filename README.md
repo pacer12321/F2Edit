@@ -184,9 +184,6 @@ The command runs five stages, each in its own process: it rewrites the instructi
 
 Training code, offline editing and the eight-GPU timing code are not included.
 
-> [!NOTE]
-> The code is a cleaned-up version of the scripts behind the paper. Two things differ from those scripts. The condition encoder uses Transformers instead of a tensor-parallel reimplementation, and it reads the decoded frames of the first chunk directly, without an intermediate re-encoding. Small numerical differences in the condition are therefore expected.
-
 ## Citation
 
 ```bibtex
