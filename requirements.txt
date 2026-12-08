@@ -1,0 +1,6 @@
+# PyTorch, the patched Diffusers, Transformers, PEFT and safetensors come with the OpenVDN setup (see README).
+numpy
+opencv-python-headless
+pytest
+# for the prompt writer only; a separate environment is fine:
+# vllm

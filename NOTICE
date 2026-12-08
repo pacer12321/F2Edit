@@ -1,0 +1,10 @@
+F2Edit
+Copyright 2026 the F2Edit authors.
+
+This repository contains code only, licensed under the Apache License, Version 2.0 (see LICENSE). It contains no model weights.
+
+It runs on top of the following projects, which are not part of this repository and have their own licenses:
+- OpenVDN (Video DeltaNet), Apache License 2.0, https://github.com/OpenVDN/vdn-minimax-h3
+- Diffusers and Transformers, Apache License 2.0
+- MiniMax H3 and weights derived from it, MiniMax H3 Community License Agreement, https://huggingface.co/MiniMaxAI/MiniMax-H3
+- RAVEN streaming LoRA, see https://huggingface.co/mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA
