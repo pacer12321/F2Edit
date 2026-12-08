@@ -538,6 +538,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
 }
 </style>
 </head><body>
+<div class="backdrop" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#viewer">Skip to video comparison</a>
 <header class="top wrap"><a class="brand project-mark" href="#top" aria-label="F²Edit home"><span>F</span><sup>2</sup><span>Edit</span></a>
 <nav aria-label="Project"><a href="#viewer">Edits</a><a href="#abstract">Abstract</a><a href="#gallery">Gallery</a><a href="#comparisons">Comparisons</a><a href="#method">Method</a><a href="#performance">Performance</a><a href="#bibtex">BibTeX</a></nav></header>
@@ -1056,6 +1057,15 @@ html,body{overflow-x:clip}.top{position:relative;z-index:2;border-bottom-color:#
 .hero .mast{padding-block:clamp(38px,4.4vw,72px) clamp(26px,2.8vw,44px)}.hero .paper-heading p,.hero .affil,.hero .metric>span{color:#e0e5e2!important}.hero .byline{border-top-color:#ffffff33;padding-bottom:clamp(24px,2.4vw,36px)}
 .hero h1,.hero h2,.hero p,.hero .metric{text-shadow:0 1px 14px #0d1011cc}.hero .act:not(.main){background:#0d1011b3}.hero .mast .paper-heading,.hero .mast .metric{border-left-color:#ffffff4d}
 @media(prefers-reduced-motion:reduce){.flow-row{animation:none!important}}
+/* scrolling: a fixed backdrop, parallax in the header, sections that rise into view, a progress bar in chunks */
+body{background:none}html{background:var(--bg);scroll-padding-top:78px}
+.backdrop{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 46vw 52vh at 92% 12%,#ff976324,transparent 70%),radial-gradient(ellipse 48vw 56vh at 4% 88%,#a2d4d61f,transparent 70%),radial-gradient(ellipse 78% 38% at 60% -8%,#303434 0,transparent 72%),var(--bg)}
+.backdrop:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px calc(100%/12));-webkit-mask-image:linear-gradient(#000,#0006 60%,transparent);mask-image:linear-gradient(#000,#0006 60%,transparent)}
+.flow{translate:0 calc(var(--sy,0)*.38px)}.flow-row.a{translate:calc(var(--sy,0)*-.45px) 0}.flow-row.b{margin-left:-340px;translate:calc(var(--sy,0)*.45px) 0}.flow-row.c{translate:calc(var(--sy,0)*-.7px) 0}
+.progress{position:fixed;z-index:6;left:0;right:0;top:0;height:3px;pointer-events:none;background:linear-gradient(90deg,var(--brand-copper),var(--hot)) 0 0/calc(var(--p,0)*100%) 100% no-repeat;-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(100%/12 - 4px),transparent calc(100%/12 - 4px) calc(100%/12));mask-image:repeating-linear-gradient(90deg,#000 0 calc(100%/12 - 4px),transparent calc(100%/12 - 4px) calc(100%/12))}
+@media(min-width:741px){.top{position:sticky;top:0;z-index:5}.top:before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:#0d1011c4;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff1f;opacity:0;transition:opacity 240ms}.scrolled .top:before{opacity:1}.top nav a{transition:color 160ms}.top nav a.here{color:var(--hot)}}
+.motion .rise{opacity:0;translate:0 44px;transition:opacity 760ms cubic-bezier(.2,.7,.2,1) var(--wait,0ms),translate 760ms cubic-bezier(.2,.7,.2,1) var(--wait,0ms)}.motion .rise.seen{opacity:1;translate:0 0}
+.motion .seams i,.motion .perf-track i{transform:scaleX(0);transform-origin:left;transition:transform 1100ms cubic-bezier(.2,.7,.2,1) 260ms}.motion .seen .seams i,.motion .seen.seams i,.motion .seen .perf-track i{transform:none}
 .mast{padding-bottom:clamp(12px,1.2vw,20px)}
 .byline{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:15px 0 clamp(17px,1.7vw,26px);border-top:1px solid var(--line)}
 .byline p{margin:0}.byline sup{font-size:.68em;line-height:0;color:var(--brand-copper);margin-left:1px}
@@ -1082,6 +1092,24 @@ footer{gap:20px}footer span a{border-bottom:1px solid #666c6c}
 @media(max-width:560px){.cards{grid-template-columns:1fr}}
 </style>
 <script id="project-page-js">(() => {
+  const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!calm.matches && 'IntersectionObserver' in window) {
+    const items = document.querySelectorAll('.highlight,#detail,.abstract-grid>*,.section-intro,#gallery>.case-switch,.card,.compare-controls,.compare-prompt,.filmstrip figure,.table-scroll,.table-note,.pipeline,.paper-figure,.seams,.perf-head,.perf-plot,.perf-method,.perf-details,.bib-head,#bib');
+    items.forEach(e => { e.classList.add('rise'); const same = [...e.parentElement.children].filter(x => x.className === e.className && x.tagName === e.tagName); e.style.setProperty('--wait', (same.indexOf(e) % 3) * 110 + 'ms'); });
+    root.classList.add('motion');
+    const io = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+    items.forEach(e => io.observe(e));
+  }
+  const links = [...document.querySelectorAll('.top nav a')], parts = links.map(a => document.querySelector(a.hash));
+  let queued = false;
+  const onScroll = () => { queued = false; const y = scrollY, max = root.scrollHeight - innerHeight;
+    root.style.setProperty('--p', max > 0 ? Math.min(1, y / max) : 0); root.classList.toggle('scrolled', y > 24);
+    if (!calm.matches && y < 900) root.style.setProperty('--sy', y);
+    const order = parts.map((s, i) => [s.getBoundingClientRect().top, i]).filter(x => x[0] < innerHeight * .4).sort((a, b) => b[0] - a[0]);
+    links.forEach((a, i) => a.classList.toggle('here', y > 24 && order.length > 0 && order[0][1] === i)); };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, {passive: true}); addEventListener('resize', onScroll); onScroll();
+})();
+(() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)'), strips = [...document.querySelectorAll('.flow video')];
   new IntersectionObserver(([e]) => strips.forEach(v => { if (e.isIntersecting && !still.matches) v.play().catch(() => {}); else v.pause(); })).observe(document.querySelector('.flow'));
   const cards = [...document.querySelectorAll('.card')], calm = matchMedia('(prefers-reduced-motion: reduce)');
