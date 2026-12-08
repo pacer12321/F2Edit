@@ -542,6 +542,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
 <header class="top wrap"><a class="brand project-mark" href="#top" aria-label="F²Edit home"><span>F</span><sup>2</sup><span>Edit</span></a>
 <nav aria-label="Project"><a href="#viewer">Edits</a><a href="#abstract">Abstract</a><a href="#gallery">Gallery</a><a href="#comparisons">Comparisons</a><a href="#method">Method</a><a href="#performance">Performance</a><a href="#bibtex">BibTeX</a></nav></header>
 <main id="top" class="wrap">
+<div class="hero"><div class="flow" aria-hidden="true"><div class="flow-tilt"><div class="flow-row a"><video src="flow/a.mp4" poster="flow/a.webp" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="flow/a.mp4" poster="flow/a.webp" muted loop playsinline autoplay preload="auto" tabindex="-1"></video></div><div class="flow-row b"><video src="flow/b.mp4" poster="flow/b.webp" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="flow/b.mp4" poster="flow/b.webp" muted loop playsinline autoplay preload="auto" tabindex="-1"></video></div><div class="flow-row c"><video src="flow/c.mp4" poster="flow/c.webp" muted loop playsinline autoplay preload="auto" tabindex="-1"></video><video src="flow/c.mp4" poster="flow/c.webp" muted loop playsinline autoplay preload="auto" tabindex="-1"></video></div></div></div>
 <div class="mast">
   <h1 class="project-mark hero-mark" aria-label="F²Edit"><span>F</span><sup>2</sup><span>Edit</span></h1>
   <div class="paper-heading"><h2>Sparsity for <em>Streaming</em></h2><p>Towards real-time video editing on MiniMax-H3</p></div>
@@ -550,8 +551,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
 <div class="byline">
   <div><p class="authors"><span>Zhonghao Dai<sup>1,3</sup></span> <span>Yunfeng Wu<sup>1,2</sup></span> <span>Songhua Liu<sup>1,†</sup></span></p>
   <p class="affil"><span><sup>1</sup>School of Artificial Intelligence, Shanghai Jiao Tong University</span> <span><sup>2</sup>The University of Hong Kong</span> <span><sup>3</sup>Soochow University</span> <span><sup>†</sup>Corresponding author</span></p></div>
-  <div class="acts"><a class="act main" href="paper.pdf">Paper</a><span class="act off">Code <small>coming soon</small></span><a class="act" href="#bibtex">BibTeX</a></div>
-</div>
+  <div class="acts"><a class="act main" href="paper.pdf">Paper</a><a class="act" href="https://github.com/pacer12321/F2Edit">Code</a><a class="act" href="#bibtex">BibTeX</a></div>
+</div></div>
 <div class="layout">
 <section id="viewer" class="viewer" aria-label="Synchronized video comparison">
  <div class="shot-head"><div><span id="case-meta" class="meta"></span><h2 id="case-name"></h2></div>
@@ -1044,6 +1045,17 @@ window.galleryLoadVideo = (video, id) => { video.src = window.galleryMediaURL(id
   requestAnimationFrame(step);
 })();</script>
 <style id="project-page">
+html,body{overflow-x:clip}.top{position:relative;z-index:2;border-bottom-color:#ffffff26}
+.hero{position:relative;isolation:isolate;margin-bottom:clamp(16px,1.6vw,26px)}
+.flow{position:absolute;z-index:-1;top:-150px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;background:var(--bg);-webkit-mask-image:linear-gradient(#000 76%,transparent 99%);mask-image:linear-gradient(#000 76%,transparent 99%)}
+.flow:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d1011d9 18%,#0d1011a8 42%,#0d1011b0 100%)}
+.flow-tilt{position:absolute;left:-5%;width:110%;top:50%;transform:translateY(-50%) rotate(-3deg);display:grid;gap:16px}
+.flow-row{display:flex;width:max-content;animation:flow 70s linear infinite}.flow-row.b{animation-duration:86s;animation-direction:reverse}.flow-row.c{animation-duration:78s}
+.flow-row video{display:block;height:clamp(130px,13vw,188px);width:auto;aspect-ratio:2816/188;flex:none}
+@keyframes flow{to{transform:translateX(-50%)}}
+.hero .mast{padding-block:clamp(38px,4.4vw,72px) clamp(26px,2.8vw,44px)}.hero .paper-heading p,.hero .affil,.hero .metric>span{color:#e0e5e2!important}.hero .byline{border-top-color:#ffffff33;padding-bottom:clamp(24px,2.4vw,36px)}
+.hero h1,.hero h2,.hero p,.hero .metric{text-shadow:0 1px 14px #0d1011cc}.hero .act:not(.main){background:#0d1011b3}.hero .mast .paper-heading,.hero .mast .metric{border-left-color:#ffffff4d}
+@media(prefers-reduced-motion:reduce){.flow-row{animation:none!important}}
 .mast{padding-bottom:clamp(12px,1.2vw,20px)}
 .byline{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:15px 0 clamp(17px,1.7vw,26px);border-top:1px solid var(--line)}
 .byline p{margin:0}.byline sup{font-size:.68em;line-height:0;color:var(--brand-copper);margin-left:1px}
@@ -1070,6 +1082,8 @@ footer{gap:20px}footer span a{border-bottom:1px solid #666c6c}
 @media(max-width:560px){.cards{grid-template-columns:1fr}}
 </style>
 <script id="project-page-js">(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), strips = [...document.querySelectorAll('.flow video')];
+  new IntersectionObserver(([e]) => strips.forEach(v => { if (e.isIntersecting && !still.matches) v.play().catch(() => {}); else v.pause(); })).observe(document.querySelector('.flow'));
   const cards = [...document.querySelectorAll('.card')], calm = matchMedia('(prefers-reduced-motion: reduce)');
   const seen = new IntersectionObserver(list => { for (const e of list) for (const v of e.target.querySelectorAll('video')) {
     if (e.isIntersecting && !calm.matches) { v.play().catch(() => {}); } else v.pause(); } }, {threshold: .2});
