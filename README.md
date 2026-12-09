@@ -15,20 +15,23 @@
 </p>
 
 <p align="center">
-  <a href="https://pacer12321.github.io/F2Edit/"><img src="https://img.shields.io/badge/Project_Page-ff9763?style=for-the-badge&logo=googlechrome&logoColor=161a1c" alt="Project page"></a>
-  <a href="https://arxiv.org/abs/2612.13358"><img src="https://img.shields.io/badge/arXiv-2612.13358-161a1c?style=for-the-badge&logo=arxiv&logoColor=ff9763" alt="arXiv"></a>
-  <a href="https://huggingface.co/pacer12321/F2Edit"><img src="https://img.shields.io/badge/Weights-161a1c?style=for-the-badge&logo=huggingface&logoColor=ffd21e" alt="Weights on Hugging Face"></a>
-  <a href="https://modelscope.cn/models/kane331/F2Edit"><img src="https://img.shields.io/badge/ModelScope-161a1c?style=for-the-badge&logo=modelscope&logoColor=624aff" alt="Weights on ModelScope"></a>
-  <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/github/stars/pacer12321/F2Edit?style=for-the-badge&logo=github&logoColor=f3f3ec&label=Stars&labelColor=161a1c&color=ff9763" alt="GitHub stars"></a>
+  <a href="https://pacer12321.github.io/F2Edit/"><img src="https://img.shields.io/badge/Project%20Page-ff9763" alt="Project Page"></a>
+  <a href="https://arxiv.org/abs/2612.13358"><img src="https://img.shields.io/badge/arXiv-2612.13358-b31b1b?logo=arxiv&amp;logoColor=white" alt="arXiv paper 2612.13358"></a>
+  <a href="https://huggingface.co/pacer12321/F2Edit"><img src="https://img.shields.io/badge/Hugging%20Face-Weights-ffd21e?logo=huggingface" alt="F²Edit weights on Hugging Face"></a>
+  <a href="https://modelscope.cn/models/kane331/F2Edit"><img src="https://img.shields.io/badge/ModelScope-Weights-624aff" alt="F²Edit weights on ModelScope"></a>
+  <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/github/stars/pacer12321/F2Edit?style=flat&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
 </p>
 
-<p align="center">
-  <a href="#introduction">Introduction</a> &nbsp;·&nbsp; <a href="#edits">Edits</a> &nbsp;·&nbsp; <a href="#method">Method</a> &nbsp;·&nbsp; <a href="#comparison">Comparison</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#citation">Citation</a>
-</p>
+<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/teaser.webp" width="100%" alt="Fifteen streaming edits by F²Edit: posture, head turns, shapes, arms, mouths and eyes"></a></p>
+
+<p align="center"><sub>Fifteen edits by F²Edit, each streamed in chunks of 17 frames. Side-by-side clips are in <a href="#edits">Edits</a> below.</sub></p>
 
 ## Introduction
 
 **F²Edit edits a video while it arrives.** Give it a clip and one sentence, and it changes pose, shape or expression chunk by chunk, without reading future chunks and without causal training. The editor is a LoRA and a small edit-region head on MiniMax-H3. It is trained offline on whole clips and refined with preference optimization on its own samples. For streaming it only changes which tokens attend to each other, and a public four-step adapter is stacked on top.
+
+At 1280 × 736 in chunks of 17 frames, the denoiser runs at $\textcolor{orange}{\mathbf{30.6\ FPS}}$ on eight B200 GPUs, and the full pipeline at an estimated $\textcolor{orange}{\mathbf{24.0\ FPS}}$.\
+On two A100 GPUs, the full pipeline runs at $\textcolor{orange}{\mathbf{2.4\ FPS}}$.
 
 <table>
 <tr>
@@ -126,6 +129,13 @@ python -m pytest tests          # CPU only, no weights needed
 ```
 
 **2. Download the weights**
+
+| Component | Repository | Role |
+|:--|:--|:--|
+| MiniMax-H3 Ref2VA | [MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) | backbone |
+| Eight-step weights | [OpenVDN/vdn-minimax-h3](https://huggingface.co/OpenVDN/vdn-minimax-h3) | distilled backbone |
+| RAVEN streaming LoRA | [mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA](https://huggingface.co/mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA) | public four-step adapter |
+| **F²Edit** | [pacer12321/F2Edit](https://huggingface.co/pacer12321/F2Edit) · [ModelScope](https://modelscope.cn/models/kane331/F2Edit) | LoRA and edit-region head |
 
 Read the [MiniMax H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3) first. It limits where and how the model and its derivatives, including our weights, may be used.
 
