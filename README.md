@@ -1,6 +1,6 @@
-<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/banner.webp" width="100%" alt="F²Edit. Sparsity for Streaming: Towards Real-Time Video Editing on MiniMax-H3"></a></p>
+<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/banner.webp" width="100%" alt="F²Edit. Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3"></a></p>
 
-<h1 align="center">Sparsity for Streaming<br>Towards Real-Time Video Editing on MiniMax-H3</h1>
+<h1 align="center">Sparsity for Streaming<br>Towards Real-Time Video Editing on Minimax-H3</h1>
 
 <p align="center">
   <b>Zhonghao Dai</b><sup>1,2</sup> &nbsp;&nbsp;&nbsp; <b>Yunfeng Wu</b><sup>1,3</sup> &nbsp;&nbsp;&nbsp; <b>Songhua Liu</b><sup>1,†</sup>
@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://pacer12321.github.io/F2Edit/"><img src="https://img.shields.io/badge/Project_Page-ff9763?style=for-the-badge&logo=googlechrome&logoColor=161a1c" alt="Project page"></a>
-  <a href="https://pacer12321.github.io/F2Edit/paper.pdf"><img src="https://img.shields.io/badge/Paper-161a1c?style=for-the-badge&logo=readthedocs&logoColor=ff9763" alt="Paper"></a>
+  <a href="https://arxiv.org/abs/2612.13358"><img src="https://img.shields.io/badge/arXiv-2612.13358-161a1c?style=for-the-badge&logo=arxiv&logoColor=ff9763" alt="arXiv"></a>
   <a href="https://huggingface.co/pacer12321/F2Edit"><img src="https://img.shields.io/badge/Weights-161a1c?style=for-the-badge&logo=huggingface&logoColor=ffd21e" alt="Weights on Hugging Face"></a>
   <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/github/stars/pacer12321/F2Edit?style=for-the-badge&logo=github&logoColor=f3f3ec&label=Stars&labelColor=161a1c&color=ff9763" alt="GitHub stars"></a>
 </p>
@@ -188,10 +188,13 @@ Training code, offline editing and the eight-GPU timing code are not included.
 
 ```bibtex
 @misc{dai2026sparsity,
-  title         = {{Sparsity for Streaming: Towards Real-Time Video Editing on MiniMax-H3}},
+  title         = {{Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3}},
   author        = {Zhonghao Dai and Yunfeng Wu and Songhua Liu},
   year          = {2026},
-  url           = {https://pacer12321.github.io/F2Edit/}
+  eprint        = {2612.13358},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.13358}
 }
 ```
 
