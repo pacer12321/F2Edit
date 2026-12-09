@@ -1,4 +1,4 @@
-<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/banner.webp" width="100%" alt="F²Edit. Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3"></a></p>
+<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/banner-aurora.webp" width="100%" alt="F²Edit. Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3"></a></p>
 
 <h1 align="center">Sparsity for Streaming<br>Towards Real-Time Video Editing on Minimax-H3</h1>
 
@@ -22,7 +22,7 @@
   <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/github/stars/pacer12321/F2Edit?style=flat&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
 </p>
 
-<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/teaser.webp" width="100%" alt="Fifteen streaming edits by F²Edit: posture, head turns, shapes, arms, mouths and eyes"></a></p>
+<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/teaser-grid.webp" width="100%" alt="Fifteen streaming edits by F²Edit: posture, head turns, shapes, arms, mouths and eyes"></a></p>
 
 <p align="center"><sub>Fifteen edits by F²Edit, each streamed in chunks of 17 frames. Side-by-side clips are in <a href="#edits">Edits</a> below.</sub></p>
 
