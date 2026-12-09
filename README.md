@@ -22,9 +22,9 @@
   <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2Fpacer12321%2FF2Edit&amp;query=%24.stargazers_count&amp;label=Stars&amp;logo=github&amp;color=blue&amp;style=flat&amp;cacheSeconds=60" alt="GitHub stars"></a>
 </p>
 
-<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/teaser-compare.webp" width="100%" alt="Sixteen streaming edits by F²Edit: posture, head turns, shapes, arms, mouths and eyes"></a></p>
+<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/teaser-mosaic.webp" width="100%" alt="Sixteen streaming edits by F²Edit: posture, head turns, shapes, arms, mouths, eyes, a replacement and a recoloring"></a></p>
 
-<p align="center"><sub>Sixteen edits by F²Edit, each streamed in chunks of 17 frames. In every tile, the orange line sweeps from the source to the edit. Side-by-side clips are in <a href="#edits">Edits</a> below.</sub></p>
+<p align="center"><sub>Sixteen edits by F²Edit, each streamed in chunks of 17 frames: fourteen structural edits, plus a replacement and a recoloring from IVE-Bench. In every tile, the orange line sweeps from the source to the edit. Side-by-side clips are in <a href="#edits">Edits</a> below.</sub></p>
 
 ## Introduction
 
@@ -60,6 +60,12 @@ Source on the left, F²Edit on the right. Every clip is edited as a stream, in c
 <p align="center"><b>“Change his facial expression to a wide, toothy smile.”</b><br><img src="assets/0004.webp" width="100%" alt="Smiling man, source and edit"></p>
 
 <p align="center"><b>“Change his pose so that he is looking straight ahead with a neutral expression instead of smiling.”</b><br><img src="assets/0273.webp" width="100%" alt="Man in a theater, source and edit"></p>
+
+Appearance edits run the same way. Two examples from IVE-Bench:
+
+<p align="center"><b>“Replace the storage boxes with antique trunks”</b><br><img src="assets/i0323.webp" width="100%" alt="Storage boxes replaced by antique trunks, source and edit"></p>
+
+<p align="center"><b>“Change the red lava to green”</b><br><img src="assets/i0253.webp" width="100%" alt="Red lava turned green, source and edit"></p>
 
 <p align="center"><a href="https://pacer12321.github.io/F2Edit/"><b>Step through the frames in the player on the project page →</b></a></p>
 
