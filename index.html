@@ -657,6 +657,8 @@ main{counter-reset:part}.research-section>.section-intro h2,.research-section>.a
 @media(max-width:740px){.numbers{grid-template-columns:1fr 1fr}.num:nth-child(3){border-left:0;padding-left:0}.num:nth-child(n+3){border-top:1px solid #ffffff26}.reel{aspect-ratio:auto;height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}.reel-head{position:static;order:-1;padding:30px 20px 18px}.reel-film{position:relative;inset:auto;z-index:0;height:auto;aspect-ratio:16/9;object-fit:contain}.reel-shade{display:none}.reel-cap{position:static;padding:16px 20px 24px;grid-template-columns:1fr}.reel-i{grid-column:1}.wall{height:330px}.wcol{width:146px}.op-kicker span:nth-child(2){display:none}.op-kicker span+span:before{margin-left:-14px}}
 @media(prefers-reduced-motion:reduce){.op-down i,.om-line,.om-fill,.hero .paper-heading h2 em,.num b{animation:none!important;clip-path:none!important}}
 
+/* phones: the three matched stills stay one equal row, as on wide screens */
+@media(max-width:500px){.filmstrip{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.filmstrip figure:first-child{grid-column:auto;display:block}.filmstrip figure:first-child img{width:100%}.filmstrip img{border-radius:4px}.filmstrip figcaption{margin-top:6px;font-size:9.5px}}
 .top{border-bottom:0!important;position:sticky;top:0;z-index:5}.top:before{border-bottom:0!important}.top nav{display:none!important}
 @media(max-width:740px){.top{height:60px;flex-wrap:nowrap;padding-block:0}.top:before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:#0d1011c4;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity 240ms}.scrolled .top:before{opacity:1}}
 .top .brand{position:relative;z-index:60}
