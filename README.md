@@ -19,7 +19,7 @@
   <a href="https://arxiv.org/abs/2612.13358"><img src="https://img.shields.io/badge/arXiv-2612.13358-b31b1b?logo=arxiv&amp;logoColor=white" alt="arXiv paper 2612.13358"></a>
   <a href="https://huggingface.co/pacer12321/F2Edit"><img src="https://img.shields.io/badge/Hugging%20Face-Weights-ffd21e?logo=huggingface" alt="F²Edit weights on Hugging Face"></a>
   <a href="https://modelscope.cn/models/kane331/F2Edit"><img src="https://img.shields.io/badge/ModelScope-Weights-624aff" alt="F²Edit weights on ModelScope"></a>
-  <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/github/stars/pacer12321/F2Edit?style=flat&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
+  <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2Fpacer12321%2FF2Edit&amp;query=%24.stargazers_count&amp;label=Stars&amp;logo=github&amp;color=blue&amp;style=flat&amp;cacheSeconds=60" alt="GitHub stars"></a>
 </p>
 
 <p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/teaser-compare.webp" width="100%" alt="Sixteen streaming edits by F²Edit: posture, head turns, shapes, arms, mouths and eyes"></a></p>
