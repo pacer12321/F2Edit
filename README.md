@@ -22,9 +22,9 @@
   <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/github/stars/pacer12321/F2Edit?style=flat&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
 </p>
 
-<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/teaser-mosaic.webp" width="100%" alt="Sixteen streaming edits by F²Edit: posture, head turns, shapes, arms, mouths and eyes"></a></p>
+<p align="center"><a href="https://pacer12321.github.io/F2Edit/"><img src="assets/teaser-compare.webp" width="100%" alt="Sixteen streaming edits by F²Edit: posture, head turns, shapes, arms, mouths and eyes"></a></p>
 
-<p align="center"><sub>Sixteen edits by F²Edit, each streamed in chunks of 17 frames. In the two large tiles, the orange line sweeps from the source to the edit. Side-by-side clips are in <a href="#edits">Edits</a> below.</sub></p>
+<p align="center"><sub>Sixteen edits by F²Edit, each streamed in chunks of 17 frames. In every tile, the orange line sweeps from the source to the edit. Side-by-side clips are in <a href="#edits">Edits</a> below.</sub></p>
 
 ## Introduction
 
