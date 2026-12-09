@@ -629,7 +629,8 @@ footer{gap:20px}footer span a{border-bottom:1px solid #666c6c}
 @keyframes op-down{0%{transform:none;opacity:0}30%{opacity:1}80%{transform:translateY(14px);opacity:0}100%{opacity:0}}
 .hero .flow{top:0}.hero .mast{display:block;padding-top:clamp(56px,7vw,120px)}.hero .mast .paper-heading{border-left:0;padding-left:0;max-width:none}.hero .paper-heading p{max-width:none}.hero .paper-heading h2{font-size:clamp(46px,6.6vw,112px);font-weight:700;letter-spacing:-.055em;line-height:.95}.hero .paper-heading p{font-size:clamp(17px,1.6vw,24px);margin-top:12px}
 /* key numbers */
-.numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #ffffff26;margin:clamp(10px,2vw,30px) 0 clamp(50px,6vw,96px)}
+/* the strip sits above the tilted film rows of the hero, which reach below it */
+.numbers{position:relative;z-index:2;background:#0d1011;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #ffffff26;margin:clamp(10px,2vw,30px) 0 clamp(50px,6vw,96px)}
 .num{padding:clamp(20px,2.4vw,36px) clamp(10px,1.6vw,26px) clamp(18px,2vw,30px);border-left:1px solid #ffffff26;transition:background 200ms}.num:first-child{border-left:0;padding-left:0}.num:hover{background:#ffffff08}
 .num strong{display:flex;align-items:baseline;gap:8px;font-size:clamp(46px,6.2vw,104px);font-weight:700;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:#fbfaf4}
 .num em{font-style:normal;font-size:.3em;font-weight:600;letter-spacing:0;color:var(--hot)}.num span{display:block;margin-top:12px;color:var(--muted);font:13px/1.5 var(--mono)}
