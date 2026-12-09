@@ -18,6 +18,7 @@
   <a href="https://pacer12321.github.io/F2Edit/"><img src="https://img.shields.io/badge/Project_Page-ff9763?style=for-the-badge&logo=googlechrome&logoColor=161a1c" alt="Project page"></a>
   <a href="https://arxiv.org/abs/2612.13358"><img src="https://img.shields.io/badge/arXiv-2612.13358-161a1c?style=for-the-badge&logo=arxiv&logoColor=ff9763" alt="arXiv"></a>
   <a href="https://huggingface.co/pacer12321/F2Edit"><img src="https://img.shields.io/badge/Weights-161a1c?style=for-the-badge&logo=huggingface&logoColor=ffd21e" alt="Weights on Hugging Face"></a>
+  <a href="https://modelscope.cn/models/kane331/F2Edit"><img src="https://img.shields.io/badge/ModelScope-161a1c?style=for-the-badge&logo=modelscope&logoColor=624aff" alt="Weights on ModelScope"></a>
   <a href="https://github.com/pacer12321/F2Edit/stargazers"><img src="https://img.shields.io/github/stars/pacer12321/F2Edit?style=for-the-badge&logo=github&logoColor=f3f3ec&label=Stars&labelColor=161a1c&color=ff9763" alt="GitHub stars"></a>
 </p>
 
@@ -133,6 +134,7 @@ hf download MiniMaxAI/MiniMax-H3 --include "Ref2VA/*" --local-dir ckpts/MiniMax-
 hf download OpenVDN/vdn-minimax-h3 --include "stage-dmd-step-250/*" --local-dir ckpts/vdn
 hf download mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA --local-dir ckpts/raven
 hf download pacer12321/F2Edit f2edit.pt --local-dir ckpts
+# or from ModelScope: modelscope download kane331/F2Edit f2edit.pt --local-dir ckpts
 
 # the Ref2VA transformer in Diffusers layout
 python vdn-minimax-h3/diffusers/scripts/convert_minimax_h3_to_diffusers.py \
@@ -180,7 +182,7 @@ The command runs five stages, each in its own process: it rewrites the instructi
 ## Status
 
 - [x] Streaming inference code
-- [x] [Weights](https://huggingface.co/pacer12321/F2Edit)
+- [x] Weights on [Hugging Face](https://huggingface.co/pacer12321/F2Edit) and [ModelScope](https://modelscope.cn/models/kane331/F2Edit)
 
 Training code, offline editing and the eight-GPU timing code are not included.
 
