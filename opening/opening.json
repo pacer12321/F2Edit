@@ -1,0 +1,53 @@
+{
+ "seg": 3.6,
+ "cases": [
+  {
+   "id": "0105",
+   "title": "Upright skateboarder",
+   "instruction": "Change their posture from a low crouch to standing fully upright on the skateboard.",
+   "start": 0
+  },
+  {
+   "id": "0072",
+   "title": "Turn the gorilla’s head",
+   "instruction": "Turn the gorilla’s head to face directly forward toward the viewer.",
+   "start": 3.6
+  },
+  {
+   "id": "0137",
+   "title": "Close the dog’s mouth",
+   "instruction": "Close the dog’s mouth and retract its tongue.",
+   "start": 7.2
+  },
+  {
+   "id": "0007",
+   "title": "Close the laptop",
+   "instruction": "Close the laptop lid so the screen is no longer visible.",
+   "start": 10.8
+  },
+  {
+   "id": "0345",
+   "title": "Point at the woman",
+   "instruction": "Raise his right arm to point directly at the woman standing in the foreground.",
+   "start": 14.4
+  },
+  {
+   "id": "0116",
+   "title": "Widen the mug",
+   "instruction": "Change the mug’s shape to be significantly wider and flatter, like a shallow bowl.",
+   "start": 17.72
+  },
+  {
+   "id": "0004",
+   "title": "Break into a smile",
+   "instruction": "Change his facial expression to a wide, toothy smile.",
+   "start": 21.04
+  },
+  {
+   "id": "0316",
+   "title": "Break into a shout",
+   "instruction": "Change his mouth from a closed, pained grimace to a wide-open, shouting expression.",
+   "start": 24.64
+  }
+ ]
+}
