@@ -105,11 +105,26 @@ def decode(a):
     video.write(a.out, frames, fps)
 
 
+def fetch_weights(path, repo="pacer12321/F2Edit"):
+    """Download f2edit.pt and its config.json from Hugging Face if the weights file is missing."""
+    path = Path(path)
+    if path.exists():
+        return
+    if path.name != "f2edit.pt":
+        sys.exit(f"{path} not found")
+    from huggingface_hub import hf_hub_download
+    print(f"{path} not found, downloading it from {repo}", flush=True)
+    for name in ("config.json", "f2edit.pt"):
+        hf_hub_download(repo, name, local_dir=path.parent)
+
+
 def main():
     a = parse()
     if a.stage:
         return globals()[a.stage](a)
     a.work.mkdir(parents=True, exist_ok=True)
+    if not result(a, "stream").exists():
+        fetch_weights(a.weights)
     for s in STAGES:
         if s == "decode" or not result(a, s).exists():
             print(f"== {s}", flush=True)
