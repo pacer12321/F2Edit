@@ -149,7 +149,7 @@ Read the [MiniMax H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3) first
 hf download MiniMaxAI/MiniMax-H3 --include "Ref2VA/*" --local-dir ckpts/MiniMax-H3
 hf download OpenVDN/vdn-minimax-h3 --include "stage-dmd-step-250/*" --local-dir ckpts/vdn
 hf download mvp-lab/MiniMax-H3-RAVEN-Streaming-LoRA --local-dir ckpts/raven
-hf download pacer12321/F2Edit f2edit.pt --local-dir ckpts
+hf download pacer12321/F2Edit f2edit.pt config.json --local-dir ckpts
 # or from ModelScope: modelscope download kane331/F2Edit f2edit.pt --local-dir ckpts
 
 # the Ref2VA transformer in Diffusers layout
